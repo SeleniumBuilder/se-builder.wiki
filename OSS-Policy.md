@@ -1,0 +1,1 @@
+Policy on how this project should be run in order to encourage a community. 
