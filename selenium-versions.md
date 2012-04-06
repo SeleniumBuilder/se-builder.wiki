@@ -1,1 +1,0 @@
-Outline the current support for both Selenium 1 and 2.
