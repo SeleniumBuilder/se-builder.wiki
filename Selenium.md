@@ -1,0 +1,1 @@
+Outline support for each version of selenium, creating, exporting, playback etc.
