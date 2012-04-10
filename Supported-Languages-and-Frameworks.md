@@ -14,3 +14,7 @@ For Selenium 1, Builder uses the load/save/export code from Selenium IDE, which 
 Selenium 1 scripts that are [convertible](https://github.com/admc/se-builder/wiki/Version-Conversion) can also be saved/exported as Selenium 2 scripts.
 
 ### Selenium 2
+For Selenium 2, Builder stores scripts in [its own JSON format](https://github.com/admc/se-builder/wiki/JSON-Format). Work is ongoing on being able to export scripts as code for RC playback. So far, the following languages are partially supported. (Not all Selenium step types are exportable.)
+
+- Java
+- Python
