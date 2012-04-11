@@ -39,11 +39,17 @@ Locators are used in Selenium 1 and 2 to describe how to find a particular DOM e
     }
 
 The available locator types are:
+
 - id
 - name
 - link text
 - css selector
 - xpath
+
+### Variables
+Values stored in variable using the store_X_ commands can be referenced in parameters using the syntax `${varname}`. For example, the following script checks that the page's title appears in the page itself:
+
+
 
 ### Versioning Policy
 For future compatibility, the _seleniumVersion_ field is intended to signal which major incompatible version of Selenium the file describes. The _formatVersion_ field likewise signals major incompatible versions. Software that can read version X should be backwards-compatible with earlier versions as much as possible.
