@@ -46,6 +46,25 @@ The available locator types are:
 - css selector
 - xpath
 
+### Negation
+Assertion, verification and wait steps can also be negated, inverting their condition. For example, this script checks that the words "Closed Source Software" do not appear on sebuilder.com:
+
+    {
+      "seleniumVersion": "2",
+      "formatVersion": 1,
+      "steps": [
+        {
+          "type": "get",
+          "url": "http://www.sebuilder.com/"
+        },
+        {
+          "type": "verifyTextPresent",
+          "negated": true,
+          "text": "Closed Source Software"
+        }
+      ]
+    }
+
 ### Variables
 Values stored in variable using the store_X_ commands can be referenced in parameters using the syntax `${varname}`. For example, the following script checks that the page's title appears in the page itself:
 
