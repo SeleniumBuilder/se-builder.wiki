@@ -68,7 +68,24 @@ Assertion, verification and wait steps can also be negated, inverting their cond
 ### Variables
 Values stored in variable using the store_X_ commands can be referenced in parameters using the syntax `${varname}`. For example, the following script checks that the page's title appears in the page itself:
 
-
+    {
+      "seleniumVersion": "2",
+      "formatVersion": 1,
+      "steps": [
+        {
+          "type": "get",
+          "url": "http://www.sebuilder.com/"
+        },
+        {
+          "type": "storeTitle",
+          "variable": "title"
+        },
+        {
+          "type": "assertTextPresent",
+          "text": "${title}"
+        }
+      ]
+    }
 
 ### Versioning Policy
 For future compatibility, the _seleniumVersion_ field is intended to signal which major incompatible version of Selenium the file describes. The _formatVersion_ field likewise signals major incompatible versions. Software that can read version X should be backwards-compatible with earlier versions as much as possible.
