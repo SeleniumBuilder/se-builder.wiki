@@ -1,3 +1,3 @@
 Scripts can be converted between Selenium 1 and 2 when saving/loading them. Not all Selenium 1 steps have a well-defined counterpart yet, but the eventual goal is to make the conversion process as perfect as possible - a script could be converted back and forth a dozen times and come out the same.
 
-For an overview of the level of conversion support, you can use the "View Selenium 2 step support table" option in Se Builder.
+For an overview of the level of conversion support, you can use the [Selenium 2 Step Support Table](https://github.com/admc/se-builder/wiki/Selenium-2-Step-Support-Table).
