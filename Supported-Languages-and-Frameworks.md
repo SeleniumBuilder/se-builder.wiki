@@ -4,7 +4,7 @@ For Selenium 2, Builder stores scripts in [its own JSON format](https://github.c
 - Java
 - Python
 
-For an overview of the level of export support, see the [Selenium 2 Step Support Table]([Selenium 2 Step Support Table]).
+For an overview of the level of export support, see the [Selenium 2 Step Support Table](https://github.com/admc/se-builder/wiki/Selenium-2-Step-Support-Table).
 
 ### Selenium 1
 For Selenium 1, Builder uses the load/save/export code from Selenium IDE, which means that it supports the same Selenese HTML format for test files and suites, and can export to the following languages/frameworks:
