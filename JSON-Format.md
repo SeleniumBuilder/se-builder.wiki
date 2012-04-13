@@ -15,7 +15,7 @@ The Selenium 2 script format is intended to bridge between the strict list of st
       ]
     }
 
-The list of available commands and their parameters is still amenable to change. The most up to date list is currently available [from here](https://github.com/admc/se-builder/blob/master/seleniumbuilder/chrome/content/html/js/builder/selenium2/selenium2.js#L27) in the code or from the [Selenium 2 Step Support Table]([Selenium 2 Step Support Table]) within Se Builder.
+The list of available commands and their parameters is still amenable to change. The most up to date list is currently available [from here](https://github.com/admc/se-builder/blob/master/seleniumbuilder/chrome/content/html/js/builder/selenium2/selenium2.js#L27) in the code or from the [Selenium 2 Step Support Table](https://github.com/admc/se-builder/wiki/Selenium-2-Step-Support-Table) within Se Builder.
 
 ### Locators
 Locators are used in Selenium 1 and 2 to describe how to find a particular DOM element - a link to click, for example. Locators are represented as JSON objects that contain a _type_ and a _value_. Example:
