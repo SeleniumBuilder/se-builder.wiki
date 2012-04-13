@@ -11,4 +11,4 @@ Se Builder contains code from other sources, especially Selenium IDE. To the bes
 - Fork the code, add features, submit them for integration into back into the master branch.
 
 ### Governance
-The project is currently jointly managed by [Adam Christian](https://github.com/admc) and [David Stark](https://github.com/Zarkonnen). Contact us via github or through [the mailing list](https://groups.google.com/d/forum/se-builder).
+The project is currently jointly managed by [Adam Christian](https://github.com/admc) and [David Stark](https://github.com/Zarkonnen). Contact us via github or through [the mailing list](https://groups.google.com/d/forum/se-builder). You can also follow us on Twitter: [@admc](https://twitter.com/#!/admc), [@zarkonnen_com](https://twitter.com/#!/zarkonnen_com)
