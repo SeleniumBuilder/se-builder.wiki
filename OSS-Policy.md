@@ -8,6 +8,7 @@ Se Builder contains code from other sources, especially Selenium IDE. To the bes
 - Spread the word about Se Builder.
 - [Report bugs](https://github.com/admc/se-builder/issues).
 - Make suggestions for features of any size, through [the issue tracker](https://github.com/admc/se-builder/issues) or [the mailing list](https://groups.google.com/d/forum/se-builder).
+- [Download the code and play with it.](https://github.com/admc/se-builder/wiki/Contribution-Notes)
 - Fork the code, add features, submit them for integration into back into the master branch.
 
 ### Governance
