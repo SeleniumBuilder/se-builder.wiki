@@ -18,5 +18,5 @@ Scripts can be saved to a Builder-specific JSON format or exported as simple Jav
 ### Local playback
 Most step types can be played back in-browser due to Se Builder incorporating the WebDriver plugin used by Selenium RC to play back tests.
 
-### RC playback
-RC playback is not yet supported, but is under development.
+### Remote webdriver playback
+Scripts can be played back on a remote Selenium server.
