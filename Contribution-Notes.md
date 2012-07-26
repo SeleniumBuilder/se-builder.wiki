@@ -3,9 +3,9 @@ Some notes on getting started with developing on Se Builder.
 # Setup
 The first thing you'll want to do is to clone the repo to your machine. You can do this by invoking (assuming you have git installed)
 
-    git clone git://github.com/admc/se-builder.git
+    git clone git://github.com/sebuilder/se-builder.git
 
-This will download a local copy of se-builder. If you don't have git installed, you download the source as a zip from [the GitHub page](https://github.com/admc/se-builder).
+This will download a local copy of se-builder. If you don't have git installed, you download the source as a zip from [the GitHub page](https://github.com/sebuilder/se-builder).
 
 Next, you will want to tell Firefox to treat this repo as an installed extension. The benefit of this is that you can make changes to Builder, and they will be available upon restarting Firefox. There is no need to recreate an XPI each time.
 
