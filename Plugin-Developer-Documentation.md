@@ -96,6 +96,9 @@ You can display an HTML element as a dialog by passing it to `builder.dialogs.sh
 ## Playback result clear notification
 You can register a listener that is notified when playback results are cleared by calling `builder.views.script.addClearResultsListener(callback)`. Listeners can be removed again by calling `builder.views.script.removeClearResultsListener(callback)`.
 
+## Creating new export formats
+[See Documentation](https://github.com/sebuilder/se-builder/wiki/Custom-Exporter-Developer-Documentation)
+
 # Example plugin
 Download here: https://github.com/downloads/sebuilder/se-builder/Example%20Plugin.zip
 
