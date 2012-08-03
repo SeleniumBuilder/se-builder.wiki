@@ -1,4 +1,4 @@
-Exporters are modules that convert a Selenium 2 script into a string representation. The default representation of a script is as a JSON structure, but scripts can also be exported in a variety of programming languages, for example Python or Java.
+Exporters are modules that convert a [Selenium 2 script](https://github.com/sebuilder/se-builder/blob/master/seleniumbuilder/chrome/content/html/js/builder/script.js) into a string representation. The default representation of a script is as a JSON structure, but scripts can also be exported in a variety of programming languages, for example Python or Java.
 
 New exporters can be registered by `push`ing them onto `builder.selenium2.io.formats`.
 
@@ -8,7 +8,7 @@ An exporter is an object that must define the following properties:
 - `name (string)` Name of the format (eg "Python")
 - `extension (string)` Extension of the exported file (eg ".py")
 - `format (function(script:builder.Script, name:string) -> string)` Formats a `builder.Script` into a string.
-- `canExport (function(stepType:builder.selenium2.stepTypes.*) -> boolean)` Whether the given step type can be exported.
+- `canExport (function(stepType:builder.selenium2.stepTypes.*) -> boolean)` Whether the given [step type](https://github.com/sebuilder/se-builder/blob/master/seleniumbuilder/chrome/content/html/js/builder/selenium2/selenium2.js) can be exported.
 - `nonExportables (function(script:builder.Script) -> list of string)` Given a script, produce a list of the names of step types in the script that cannot be exported.
 
 This very simple raw exporter outputs the step types of the script:
@@ -33,9 +33,9 @@ To export a script into a programming language, the exporter needs to output the
 - Setup: creating the webdriver instance, etc.
 - Teardown: closing the instance, etc.
 - Mapping step types onto code fragments.
-- Escaping parameters: `"foo"` has to become `"\"foo\""`.
+- Escaping parameters: eg `"foo"` has to become `"\"foo\""`.
 - Mapping different locator strategies onto code fragments
-- Dealing with negated steps. `Assert/Verify/Wait` steps can be negated. For example, you can assert that some text is present, or you can assert that the text is not present. In Selenium 1 this is handled using two separate step types. In Selenium 2 - and internally in Builder - this is handled by having a `negated` flag on steps.
+- Dealing with negated steps. `Assert/Verify/Wait` steps can be negated. For example, you can assert that some text is present, or you can assert that the text is *not* present. In Selenium 1 this is handled using two separate step types. In Selenium 2 - and internally in Builder - this is handled by having a `negated` flag on steps.
 - Variable storage: `Store` steps need to be mapped to variable assignment.
 - Variable substitution: The `${varname}` syntax has to be turned into appropriate expressions. For example, `foo${bar}` has to become `"foo" + bar`.
 
@@ -64,7 +64,7 @@ Steps are looked up in `lineForType` by name. If the resulting object is a strin
 If the resulting object is a function, it's called with the step to be processed and the `escapeValue` function as parameters. It should return a string which is then directly appended with no substitution being done by the exporter system.
 
 ## Step parameter substitution
-Curly brace expressions like `{url}` are replaced with the parameter value of that name. For example, in Python, the `get` step type maps onto
+Curly brace expressions like `{url}` are replaced with the parameter value of that name. For example, in Python, the `get` step type is mapped by `lineForType` onto
 
 `wd.get({url})`
 
@@ -89,11 +89,11 @@ Different locator strategies need different code chunks. For example, if you wan
 
 The substitution syntax for locator strategies is to append `By` at the end of the parameter name. For example, `{locator}` gets substituted with the locator's value (eg `"submit_button"`), and `{locatorBy}` with the code fragment for the locator strategy (eg `find_element_by_id`). Locator values are escaped using `escapeValue`.
 
-Most of the time, there is a direct mapping of locator type to the code fragment used for it, but there can be individual step types that require a different one. For example, in Python, `assertElementPresent` and `verifyElementPresent` require the `find_elements` function rather than the `find_element ones`.
+Most of the time, which code fragment to use is determined entirely by the locator type, but there can be individual step types that require different code. For example, in Python, `assertElementPresent` and `verifyElementPresent` require the `find_elements` function rather than the `find_element ones`.
 
 The `locatorByForType` function is called with the name of the step type, the locator type, and the index of the locator parameter. The step type could for example be `clickElement` and the locator type can be any of `class`, `id`, `link text`, `xpath`, `css selector` and `name`. Finally, the `locatorIndex` allows you to return different text for different locator parameters in the same step type.
 
-So in Python, calling `locatorByForType("clickElement", "id", 0)` returns `find_element_by_id`. The string for `clickElement` is `wd.{locatorBy}({locator}).click()`, which after substitution becomes `wd. find_element_by_id("submit_button").click`.
+So in Python, calling `locatorByForType("clickElement", "id", 0)` returns `find_element_by_id`. The string for `clickElement` is `wd.{locatorBy}({locator}).click()`, which after substitution becomes `wd.find_element_by_id("submit_button").click`.
 
 ## Negation, posNot and negNot
 Code generated for negated steps has to invert some of its tests. To support this without having to create two versions of the code for the negated and non-negated cases, there are two bits of substitution syntax that can be used.
@@ -111,6 +111,18 @@ In this case, since we want to print a warning if the current URL does not match
 
 In the warning message, we want the `not ` to show up in the negated case to indicate that the negated case was tested.
 
+So in the non-negated case, this becomes:
+
+    if not (wd.current_url == {url}):
+        print(\"verifyCurrentUrl failed\")
+
+And in the negated case:
+
+    if (wd.current_url == {url}):
+        print(\"not verifyCurrentUrl failed\")
+
+(Note that the `not` value in the Python exporter is `"not "`, including a trailing space.)
+
 ## Storing Variables
 Selenium supports storing values in variables. Storing is done using the `store` commands. To translate these correctly, there is a substitution syntax to produce variable assignment code.
 
@@ -118,14 +130,16 @@ Expressions of the form `${{varName}:varType}` are processed by calling either `
 
 The system looks up the name of the variable in the parameter given by `{varName}`, but does not escape it. The name of the variable and its type are supplied to the `unusedVar` or `usedVar` function. The varType is optional.
 
-For example, in Python, if the step is `storeTitle(variable='foo')`, the string for it is `${{variable}} = wd.title`. `${{variable}}` is turned into `foo`.
+For example, in Python, if the step is `storeTitle(variable='foo')`, the string for it is `${{variable}} = wd.title`. The `{variable}` is looked up in the step, and the result, `foo`, is supplied to `usedVar`, which returns `foo`.
 
 In Java, the string is `${{variable}:String} = wd.getTitle();`. If there has already been another step using the variable `foo`, `${{variable}:String}` is turned into `foo`. Otherwise, it's turned into `String foo`.
+
+This means that the first time `foo` is used we get `String foo = wd.getTitle();`, and the second time we get `foo = wd.getTitle();`.
 
 ## Variables in parameters
 Having stored a value in a variable, it may then be referenced in parameter values using the `${varname}` syntax. This must be handled by `escapeValue`. For example, in Python, `Bob ${lastname}` has to be turned into `"Bob " + lastname`. Or in PHP, it has to be turned into `"Bob " . $lastname`.
 
-This process is handled by some transducer code which can be adapted to the needs of the particular language you are writing an exporter for.
+This process is handled by some [transducer code](https://github.com/sebuilder/se-builder/blob/master/seleniumbuilder/chrome/content/html/js/builder/selenium2/io/formats/java.js#L269) which can be adapted to the needs of the particular language you are writing an exporter for.
 
 ## Overview of substitution syntax
 - Parameters: `{paramname}`
@@ -134,14 +148,14 @@ This process is handled by some transducer code which can be adapted to the need
 - Variables: `${{varName}:varType}`
 
 Within `escapeValue`:
-- Variables: ${varName}
+- Variables: `${varName}`
 
 # More information
-It's heavily recommended you read the code of some of the exporters. It can also be worthwhile just duplicating an exporter and replacing its parts piecemeal.
+It's heavily recommended you read the [code](https://github.com/sebuilder/se-builder/tree/master/seleniumbuilder/chrome/content/html/js/builder/selenium2/io/formats) of some of the exporters. It can also be worthwhile just duplicating an exporter and replacing its parts piecemeal.
 
-If you have any queries, don't hesitate to contact David Stark.
+If you have any queries, don't hesitate to contact [David Stark](mailto:david.stark@zarkonnen.com).
 
 # Deploying exporters
 We would love more exporters for more languages! If you've written one, send us an email, or submit a pull request on GitHub, and we'll incorporate the exporter into Builder.
 
-Alternatively, you can also create a small plugin that installs your custom exporter.
+Alternatively, you can also [create a small plugin](https://github.com/sebuilder/se-builder/wiki/Plugin-Developer-Documentation) that installs your custom exporter.
