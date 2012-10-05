@@ -100,7 +100,7 @@ Selenium Builder now supports displaying the UI in [languages other than English
         m = builder.translate.locales['de'].mapping;
     } else {
         m = {};
-builder.translate.addLocale({'name':'de', 'title': "Deutsch", 'mapping': m});
+        builder.translate.addLocale({'name':'de', 'title': "Deutsch", 'mapping': m});
     }
     m.__example_plugin_cat = "Katze";
     m.__example_plugin_mouse = "Maus";
@@ -167,7 +167,7 @@ The above API is obviously lacking a lot of features. As time goes on, more API 
 
 ### GUI attachment API
 * **Add/remove new menu item to existing menu**
-* Add/remove whole new top-level menu
+* **Add/remove whole new top-level menu**
 * Add/remove step menu item
 * **Show dialog**
 * **Hide dialog**
@@ -175,7 +175,7 @@ The above API is obviously lacking a lot of features. As time goes on, more API 
 * Add/remove element in step
 * Add/remove element in text/locator edit
 * Add/remove element in step type editor
-* Add/remove element in startup view
+* **Add/remove element in startup view**
 
 ### Notes
 * [1]: Can supply a visitor function that is used to attach listeners to the page.
