@@ -37,15 +37,13 @@ The header file is a JSON file. Its top level is a JSON map with the following k
 * `description (string)` Short description of the plugin. Should not exceed ~200 letters.
 * `siteUrl (string, optional)` URL for the plugin's website. *Not* its download link.
 * `shutdownFunction (string, optional)` The name of the function to call when Builder is shutting down. This allows the plugin to perform any cleanup (closing database connections, etc) in time before Builder shuts down. Since this function may not be called if eg Firefox crashes, try not to rely on it too much!
-* `load (list of strings)` The list of Javascript files to be executed during loading. Each element is a slash-delimited path relative to the plugin's directory. There is currently a bug in 2.0.0: the loading order of the files is random, which means you cannot rely on one file having loaded before another. As such, it's currently best to put all code into one file.
-
-**! BUG ! The loading order of JS files is random.**
+* `load (list of strings)` The list of Javascript files to be executed during loading. Each element is a slash-delimited path relative to the plugin's directory.
 
 ## Example header file
     {
       "headerVersion": 1,
       "pluginVersion": "1.0",
-      "builderMinVersion": "2",
+      "builderMinVersion": "2.0.1",
       "builderMaxVersion": "2.0.*",
       "identifier": "myplugin",
       "name": "My Plugin",
@@ -58,7 +56,7 @@ The header file is a JSON file. Its top level is a JSON map with the following k
     }
 
 # Installing and supplying plugins
-Plugins can be installed simply by dropping them into the `SeBuilder/plugins` directory.
+Plugins can be installed simply by dropping them into the `<your Firefox profile>/SeBuilder/plugins` directory.
 
 There is also a central list of available plugins. These plugins can be installed with a single click from the "Plugins" view in Builder. To prepare your plugin for submission to the repository, create a zip of the plugin directory and make it available for download. (Note: The zip should be of the directory, not of its contents.) Then contact Adam Christian or [David Stark](mailto:david.stark@zarkonnen.com) to have it included.
 
@@ -87,8 +85,39 @@ becomes
 ## Getting resources
 You can get the file:// URL for a file in the directory of your plugin by calling `builder.plugins.getResourcePath(plugin_id, relative_url)`. For example, if you call the function on a Mac with the parameters `"myplugin", "logo.png"`, it might return `file:///Users/zar/Library/Application%20Support/Firefox/Profiles/k3xrgtby.dev/SeBuilder/plugins/myplugin/logo.png`.
 
+## Supporting multiple languages
+Selenium Builder now supports displaying the UI in [languages other than English](https://github.com/sebuilder/se-builder/wiki/Translator-Documentation). To allow your plugin to match this, you can store all the language strings for your plugin like this:
+
+    // Strings
+    // en-US
+    var m = builder.translate.locales['en-US'].mapping;
+    m.__example_plugin_cat = "cat";
+    m.__example_plugin_mouse = "mouse";
+    
+    // de
+    m = {};
+    if (builder.translate.locales['de']) {
+        m = builder.translate.locales['de'].mapping;
+    } else {
+        m = {};
+builder.translate.addLocale({'name':'de', 'title': "Deutsch", 'mapping': m});
+    }
+    m.__example_plugin_cat = "Katze";
+    m.__example_plugin_mouse = "Maus";
+
+Then, you can use `_t(string_key)` to retrieve the strings. For example `_t('__example_plugin_cat')` will evaluate to `"cat"` if Builder is set to English or `"Katze"` if it's set to German. See the [Translation Documentation](https://github.com/sebuilder/se-builder/wiki/Translator-Documentation) for more details.
+
+## Adding startup entries
+You can add a new entry to the list of options shown at startup (such as "Open a script or suite" or "Manage plugins") by calling `builder.gui.addStartupEntry(title, id, callback)`.
+
 ## Adding menu items
-You can add new menu items to the GUI by `calling builder.gui.menu.addItem(menu_name, item_title, item_id, callback)`. The available menu_names are `file`, `run` and `suite`.
+You can add new menu items to the GUI by calling `builder.gui.menu.addItem(menu_name, item_title, item_id, callback)`. The available standard menu_names are `file`, `run` and `suite`.
+
+## Adding new menus
+You can add whole new menus to the GUI by calling `builder.gui.menu.addMenu(menu_name, id)`. Use this sparingly: there is only limited space for menus in the GUI.
+
+## Adding new single-button menus
+The Record menu in Builder doesn't have items and simply acts as a button. To add such a menu, call `builder.gui.menu.addSingleItemMenu(title, id, callback)`. Again, use this sparingly.
 
 ## Showing dialogs
 You can display an HTML element as a dialog by passing it to `builder.dialogs.show(node)`. Use `jQuery(node).remove()` to get rid of the dialog again. Dialogs should consist of a div of class `dialog`. This will display them with the correct border.
