@@ -89,8 +89,8 @@ You can get the file:// URL for a file in the directory of your plugin by callin
 Selenium Builder now supports displaying the UI in [languages other than English](https://github.com/sebuilder/se-builder/wiki/Translator-Documentation). To allow your plugin to match this, you can store all the language strings for your plugin like this:
 
     // Strings
-    // en-US
-    var m = builder.translate.locales['en-US'].mapping;
+    // en
+    var m = builder.translate.locales['en'].mapping;
     m.__example_plugin_cat = "cat";
     m.__example_plugin_mouse = "mouse";
     
