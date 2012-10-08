@@ -24,6 +24,13 @@ would become
 
 (Apologies for any bad examples in on this page, I'm afraid I'm working off Google translate, not an actual working knowledge of the Spanish language.)
 
+## The meaning of the terms in brackets
+The `{0}`, `{1}` and `{2}` terms in the translation strings are places where text is substituted in by Builder. For example, in 
+
+    m.save_as_X_to_Y = "Save as {0} to {1}";
+
+`{0}` is substituted with the name of the format the file will be saved as, and `{1}` with the path it will be saved to. For example "Save as Java to /Users/zar/Desktop/test.java". This allows you to rearrange the order in which these terms appear to better suit the syntax of your target language.
+
 ## How to add the translation using a plugin
 Once you have your new translation file, you will want to add it to Builder.
 
