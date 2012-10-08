@@ -107,6 +107,16 @@ Selenium Builder now supports displaying the UI in [languages other than English
 
 Then, you can use `_t(string_key)` to retrieve the strings. For example `_t('__example_plugin_cat')` will evaluate to `"cat"` if Builder is set to English or `"Katze"` if it's set to German. See the [Translation Documentation](https://github.com/sebuilder/se-builder/wiki/Translator-Documentation) for more details.
 
+You can also specify locations to substitute in strings. For example:
+
+    m.__example_plugin_noexists = "The file {0} does not exist.";
+
+can then be called with `_t('__example_plugin_noexists', file_path)` to produce, for example, `"The file /home/fish/stuff.txt does not exist.`. You can specify any number of arguments to _t, and they will be substituted in for `{0}`, `{1}`, `{2}`, etc. If you have a lot of strings to substitute in, you can also use named substitutions to make things clearer. To do that, supply a single JS object as a parameter, whose mappings will be substituted in. For example:
+
+    m.__example_plugin_parse_error = "The file {path} could not be parsed due to a {error} error. Please select a {ext} file.";
+
+    _t('__example_plugin_parse_error', {'path': file_path, 'error': error_type, 'ext': expected_extension})
+
 ## Adding startup entries
 You can add a new entry to the list of options shown at startup (such as "Open a script or suite" or "Manage plugins") by calling `builder.gui.addStartupEntry(title, id, callback)`.
 
