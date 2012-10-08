@@ -11,7 +11,7 @@ Next, you will want to tell Firefox to treat this repo as an installed extension
 
 To do this, go to the "extensions" folder in your [Firefox profile folder](http://kb.mozillazine.org/Profile_folder_-_Firefox), and create a text file called `seleniumbuilder@saucelabs.com`, containing a single line that is the absolute path to the "seleniumbuilder" folder inside the repo. For example, on my setup, this line is `/Users/zar/Projects/SeBuilder/se-builder/se-builder/seleniumbuilder/`. Once you've restarted Firefox you should be prompted about whether you want to install Builder.
 
-# Creating a new language formatter
+# Creating a new programming language formatter
 Language formatters live in
 
     se-builder/seleniumbuilder/chrome/content/html/js/builder/selenium2/io/formats/
