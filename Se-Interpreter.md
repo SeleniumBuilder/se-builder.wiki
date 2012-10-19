@@ -12,6 +12,25 @@ To play back a script, simply invoke
 Interpreter will then start executing the script, starting up a local instance of Firefox to do so.
 
 ## Configuring Webdrivers
+You can choose which Webdriver implementation to use by adding a `--driver=<drivername>` argument. Currently, only the following drivers are supported out-of-the-box. (But see below for how to extend Interpreter.)
+
+* Firefox
+* Remote
+
+Note that these names must match exactly, including capitalization.
+
+You can then further configure the driver by adding `--driver.<config_key>=<config_value>` arguments. In general, the key/values are passed into the driver as capabilities, with the following exceptions:
+
+Firefox:
+* binary: location of the Firefox executable to use
+* profile: location of the profile folder to use
+
+Remote:
+* url: remote URL to connect to
+
+### Example: Using RemoteWebDriver
+
+    java -jar SeInterpreter.jar --driver=Remote --driver.browserName=firefox --driver.url=http://myselserver.com/wd/hub/ myscript.json
 
 ## Logging
 The interpreter uses <a href="http://commons.apache.org/logging/">Apache Commons logging</a> and creates logs for `com.sebuilder.interpreter.SeInterpreter`. Script success/failure is logged at INFO, details about individual steps being run is logged at DEBUG. Failed verifies are logged at ERROR, and failed asserts and crashes are logged at FATAL. If that's too loud, you should be able to <a href="http://commons.apache.org/logging/guide.html#Configuring%20Log4J">configure</a> logging for the SeInterpreter class to be quieter. For example, for completely silent operation, you could invoke
