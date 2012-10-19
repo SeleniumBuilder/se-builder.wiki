@@ -40,6 +40,23 @@ The interpreter uses <a href="http://commons.apache.org/logging/">Apache Commons
 ## Using Interpreter as a Java Library
 You can use Interpreter.jar as part of a larger program too. To play back a script, you can <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/IO.html#read%28java.io.Reader%29">read in</a> a Script or <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/IO.html#parse%28org.json.JSONObject%29">parse</a> a JSONObject, then call <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/Script.html#run%28%29">run()</a> on it.
 
+Or you can construct <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/Script.html">Script</a> objects programmatically:
+
+    Script script = new Script();
+    Script.Step s = new Script.Step(new Get());
+    s.stringParams.put("url", "http://www.sebuilder.com");
+    script.steps.add(s);
+    script.run();
+
 See the <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/">Javadoc</a> (also part of the download package) for more information.
 
 ## Extending Interpreter
+The interpreter can be extended in two major ways: adding new WebDriver implementation factories, and adding new step types. Both work by implementing interfaces and then making the resulting classes available on the classpath.
+
+To add a new WebDriver implementation, extend <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/webdriverfactory/WebDriverFactory.html">WebDriverFactory</a>, and put the resulting class into the `com.sebuilder.interpreter.webdriverfactory` package. You can then use this factory from the command-line by setting `driver` to its name. Interpreter will instantiate a `com.sebuilder.interpreter.webdriverfactory.<YourFactoryName>` object and use it to create drivers.
+
+To add a new step type, extend <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/StepType.html">StepType</a> and put the resulting class into the `com.sebuilder.interpreter.steptype` package. You can then use the name of the class in .json files, so a step of type `Foo` will result in a <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/Script.Step.html">Script.Step</a> with a `type` of `com.sebuilder.interpreter.steptype.Foo`.
+
+The <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/StepType.html#run%28com.sebuilder.interpreter.TestRun%29">run()</a> method of your new step type should perform whatever action the step type consists of. The <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/TestRun.html">TestRun</a> `ctx` object supplied lets you <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/TestRun.html#driver%28%29">access</a> the driver object and has convenience functions like <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/TestRun.html#locator%28java.lang.String%29">Locator locator(String name)</a> to easily get the parameters of the step you're executing.
+
+Note that your StepType objects should be stateless - a step's parameters are stored in the Step objects in the Script, and the playback code works by calling the run function, passing in the state at that time.
