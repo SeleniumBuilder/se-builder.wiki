@@ -30,7 +30,7 @@ Remote:
 
 ### Example: Using RemoteWebDriver
 
-    java -jar SeInterpreter.jar --driver=Remote --driver.browserName=firefox --driver.url=http://myselserver.com/wd/hub/ myscript.json
+    java -jar SeInterpreter.jar --driver=Remote --driver.browserName=firefox --driver.url=http://myservr.com/wd/hub/ script.json
 
 ## Logging
 The interpreter uses <a href="http://commons.apache.org/logging/">Apache Commons logging</a> and creates logs for `com.sebuilder.interpreter.SeInterpreter`. Script success/failure is logged at INFO, details about individual steps being run is logged at DEBUG. Failed verifies are logged at ERROR, and failed asserts and crashes are logged at FATAL. If that's too loud, you should be able to <a href="http://commons.apache.org/logging/guide.html#Configuring%20Log4J">configure</a> logging for the SeInterpreter class to be quieter. For example, for completely silent operation, you could invoke
