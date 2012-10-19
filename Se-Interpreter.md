@@ -38,5 +38,8 @@ The interpreter uses <a href="http://commons.apache.org/logging/">Apache Commons
     java -Dorg.apache.commons.logging.Log=org.apache.commons.logging.impl.NoOpLog -jar SeInterpreter.jar <path_to_script.json>
 
 ## Using Interpreter as a Java Library
+You can use Interpreter.jar as part of a larger program too. To play back a script, you can <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/IO.html#read%28java.io.Reader%29">read in</a> a Script or <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/IO.html#parse%28org.json.JSONObject%29">parse</a> a JSONObject, then call <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/com/sebuilder/interpreter/Script.html#run%28%29">run()</a> on it.
+
+See the <a href="http://sebuilder.github.com/se-builder/interpreter/javadoc/">Javadoc</a> (also part of the download package) for more information.
 
 ## Extending Interpreter
