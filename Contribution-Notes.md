@@ -9,15 +9,13 @@ This will download a local copy of se-builder. If you don't have git installed, 
 
 Next, you will want to tell Firefox to treat this repo as an installed extension. The benefit of this is that you can make changes to Builder, and they will be available upon restarting Firefox. There is no need to recreate an XPI each time.
 
-To do this, go to the "extensions" folder in your [Firefox profile folder](http://kb.mozillazine.org/Profile_folder_-_Firefox), and create a text file called `seleniumbuilder@saucelabs.com`, containing a single line that is the absolute path to the "seleniumbuilder" folder inside the repo. For example, on my setup, this line is `/Users/zar/Projects/SeBuilder/se-builder/se-builder/seleniumbuilder/`. Once you've restarted Firefox you should be prompted about whether you want to install Builder.
+To do this create a text file called `seleniumbuilder@saucelabs.com`, containing a single line that is the absolute path to the "seleniumbuilder" folder inside the repo. For example, on my setup, this line is `/Users/zar/Projects/SeBuilder/se-builder/se-builder/seleniumbuilder/`.
 
-# Creating a new programming language formatter
-Language formatters live in
+Then put this file into the "extensions" folder in your [Firefox profile folder](http://kb.mozillazine.org/Profile_folder_-_Firefox). In my case, this is `/Users/zar/Library/Application Support/Firefox/Profiles/k3xrgtby.dev/extensions/seleniumbuilder@saucelabs.com`.
 
-    se-builder/seleniumbuilder/chrome/content/html/js/builder/selenium2/io/formats/
+Once you've restarted Firefox you should be prompted about whether you want to install Builder.
 
-and are loaded by
+# Next Steps
+Then, have a look at [the wiki index](https://github.com/sebuilder/se-builder/wiki/_pages) for documentation on how to do specific things like [language exporters](https://github.com/sebuilder/se-builder/wiki/Custom-Exporter-Developer-Documentation) or [new translations](https://github.com/sebuilder/se-builder/wiki/Translator-Documentation).
 
-    se-builder/seleniumbuilder/chrome/content/html/js/loader.js
-
-So to create a new language formatter, add a file called _format_.js into the formats folder, and add a line in loader.js to tell Builder to read it in.
+If you need any help, feel free to [contact](mailto:david.stark@zarkonnen.com).
