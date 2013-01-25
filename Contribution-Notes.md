@@ -1,6 +1,14 @@
-Some notes on getting started with developing on Se Builder.
+Some notes on getting started with contributing to Selenium Builder.
 
-# Setup
+# Ways to Contribute
+* [File Bugs](https://github.com/sebuilder/se-builder/issues)
+* [Give Feedback](mailto:david.stark@zarkonnen.com)
+* [Create a Translation](https://github.com/sebuilder/se-builder/wiki/Translator-Documentation)
+* [Create a Language Exporter](https://github.com/sebuilder/se-builder/wiki/Custom-Exporter-Developer-Documentation)
+* [Create a Plugin](https://github.com/sebuilder/se-builder/wiki/Plugin-Developer-Documentation)
+* Fork the project, improve things!
+
+# Development Setup
 The first thing you'll want to do is to clone the repo to your machine. You can do this by invoking (assuming you have git installed)
 
     git clone git://github.com/sebuilder/se-builder.git
