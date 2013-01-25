@@ -23,6 +23,8 @@ Then put this file into the "extensions" folder in your [Firefox profile folder]
 
 Once you've restarted Firefox you should be prompted about whether you want to install Builder.
 
+It's also a good idea to [create a separate Firefox profile](http://support.mozilla.org/en-US/kb/profile-manager-create-and-remove-firefox-profiles) for development purposes. This keeps your normal Firefox usage unaffected by development work.
+
 # Next Steps
 Then, have a look at [the wiki index](https://github.com/sebuilder/se-builder/wiki/_pages) for documentation on how to do specific things like [language exporters](https://github.com/sebuilder/se-builder/wiki/Custom-Exporter-Developer-Documentation) or [new translations](https://github.com/sebuilder/se-builder/wiki/Translator-Documentation).
 
