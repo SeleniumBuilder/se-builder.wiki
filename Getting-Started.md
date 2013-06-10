@@ -39,7 +39,7 @@ Interact with your application in whatever means is needed to fulfill your scrip
 
 #### Step 4 
 A script that goes end-to-end without error tells provides value, but really there needs to be some checks put in it. To add a check while recording, click the <i>Record a verification</i> button. This pauses recording and enables the element highlighter.
-![element highlighter](images/element_highlighter.png)
+![element highlighter](https://raw.github.com/sebuilder/se-builder/master/docs/images/element_highlighter.png)
 Using the element highlighter, select the portion of the page you want to check. Once the check is recorded Selenium Builder returns to recording actions.
 ![verify text present](https://raw.github.com/sebuilder/se-builder/master/docs/images/verifyTextPresent.png)
 By default, the check recorded by Selenium Builder is <i>verifyTextPresent</i>. This is a sensible default, but there are a number of situations where you would want to change it to another one. You can do it during the recording process or afterwards. The procedure for editing a step is the same in either case and is documented in <a href="TODO">Editing a Selenium Builder step</a>
