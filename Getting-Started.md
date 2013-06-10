@@ -50,7 +50,7 @@ Once you have recorded everything you want in the script, click <i>Stop recordin
 #### Step 6
 Perhaps the most important part of recording a script is saving it. After stopping recording, the buttons at the bottom of the Selenium Builder window will change and include one for saving. Clicking it presents you will a list of formats that the script can be saved in.
 Selenium Builder supports a number of formats that it can save as, but it's native format is HTML (Selenese). Choose that one for now and save your file. It is now safe to close turn off Selenium Builder.
-![save](images/save.png)
+![save](https://raw.github.com/sebuilder/se-builder/master/docs/images/save.png)
 
 ### Opening an existing script
 Since Selenium Builder's native format is Selenese, it can import scripts that were created with either Selenium Builder, [Selenium IDE](selenium ide) or [Selenium IDE](http://seleniumhq.org/projects/ide). To load a script created by any of these, click the <i>Open a test file</i> link on the main Selenium Builder screen.
@@ -108,7 +108,7 @@ Part of the power of Selenium Builder is its ability to save recorded scripts in
 
 To export your Selenium Builder in a non Selenese format, choose the <i>Save to disk</i> button as you would normally but instead of selecting HTML select the format you want to export as. For instance, <i>Java (TestNG) - Selenium RC</i> saves the script in such a way that it can be run from the popular Java test framework JUnit against your local Selenium server.
 
-![save as](images/save_as.png)
+![save as](https://raw.github.com/sebuilder/se-builder/master/docs/images/save_as.png)
 
 Once a script has been saved as a non-Selenese format, that script is no longer considered a Selenium Builder script and cannot be opened by Selenium Builder -- even if no changes have been made to the underlying script. This is because the various formats can include things that Selenium Builder cannot represent in its GUI. It is because of this that saving in another format should be done only once you have a level of comfort with the script's contents in terms of flow and execution.
 
