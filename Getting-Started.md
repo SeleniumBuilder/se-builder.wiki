@@ -41,7 +41,7 @@ Interact with your application in whatever means is needed to fulfill your scrip
 A script that goes end-to-end without error tells provides value, but really there needs to be some checks put in it. To add a check while recording, click the <i>Record a verification</i> button. This pauses recording and enables the element highlighter.
 ![element highlighter](images/element_highlighter.png)
 Using the element highlighter, select the portion of the page you want to check. Once the check is recorded Selenium Builder returns to recording actions.
-![verify text present](/images/verifyTextPresent.png)
+![verify text present](https://raw.github.com/sebuilder/se-builder/master/docs/images/verifyTextPresent.png)
 By default, the check recorded by Selenium Builder is <i>verifyTextPresent</i>. This is a sensible default, but there are a number of situations where you would want to change it to another one. You can do it during the recording process or afterwards. The procedure for editing a step is the same in either case and is documented in <a href="TODO">Editing a Selenium Builder step</a>
 
 #### Step 5 
@@ -173,7 +173,7 @@ To properly synchronize an AJAX application, the two most common commands are wa
 
 But even waitForElementPresent and waitForVisible fail some of the times. Especially when dealing with COMET technologies (once such site like that is GMail). Successful synchronization here is a collaboration between the developer writing the AJAX/Comet action and the scripter. Actually, all successful automation is a collaboration, but that's not the point here. Through a combination of setting a property in the browser's window object via the 'completed' callback in and waitForCondition, Selenium Builder will wait until synchronization is achieved. waitForCondition takes two arguments;a Javascript snippet as an argument that it waits for, and a timeout value for how long to wait.
   
-![waitForCondition](images/waitForCondition.png)
+![waitForCondition](https://raw.github.com/sebuilder/se-builder/master/docs/images/waitForCondition.png)
 
 In this particular case, the step will wait up to 30 seconds for an attribute on the window object called 'latch' to be given a value of 'done'.
 
