@@ -5,10 +5,10 @@ Getting Started with Selenium Builder 0.9.6
 Selenium Builder is an extension for the Firefox browser which make installation a snap.
 
 #### Step 1 
-Launch Firefox and navigate to the [Selenium Builder download page]()
+Launch Firefox and navigate to the [Selenium Builder download page](http://sebuilder.github.io/se-builder/) or [view on Github](http://github.com/sebuilder/se-builder)
 
 #### Step 2 
-Click the <i>Download Now</i> button
+Click the [Install](http://www.saucelabs.com/addons/selenium-builder-latest.xpi) button
 ![download now!](images/download_now.png)
 If prompted, confirm that you would like to allow installation from this location.
 
