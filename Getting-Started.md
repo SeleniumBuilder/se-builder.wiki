@@ -20,7 +20,7 @@ Click through the wizard
 Restart Firefox
 
 #### Step 5
-Start Selenium builder by choosing <i>Launch Selenium Builder</i> item from the Tools menu.
+Start Selenium builder by choosing <i>Tools</i> / <i>Web Developer</i> / <i>Launch Selenium Builder</i> from the menus.
 
 or from the Selenium Labs logo in the browser quicklaunch bar.
 Once installed, you will be notified of updated versions of Selenium Builder automatically thanks to the seamless integration with Firefox.
