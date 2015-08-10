@@ -9,13 +9,17 @@ Some notes on getting started with contributing to Selenium Builder.
 * Fork the project, improve things!
 
 # Development Setup
-First, clone or download the .zip file of this repo.
+The first thing you'll want to do is to clone the repo to your machine. You can do this by invoking (assuming you have git installed)
+
+    git clone git://github.com/sebuilder/se-builder.git
+
+This will download a local copy of se-builder. If you don't have git installed, you download the source as a zip from [the GitHub page](https://github.com/sebuilder/se-builder).
 
 Next, you will want to tell Firefox to treat this repo as an installed extension. The benefit of this is that you can make changes to Builder, and they will be available upon restarting Firefox. There is no need to recreate an XPI each time.
 
-To do this copy the seleniumbuilder@saucelabs.com folder. 
+To do this create a text file called `seleniumbuilder@saucelabs.com`, containing a single line that is the absolute path to the "seleniumbuilder" folder inside the repo. For example, on my setup, this line is `/Users/zar/Projects/SeBuilder/se-builder/se-builder/seleniumbuilder/`.
 
-Then put this file into the "extensions" folder in your [Firefox profile folder](http://kb.mozillazine.org/Profile_folder_-_Firefox). You can find this profile folder by going to (for Mac OS) Firefox -> Help -> Troubleshooting Information -> Profile Folder -> Show in Finder. Then go in to find the extensions folder.
+Then put this file into the "extensions" folder in your [Firefox profile folder](http://kb.mozillazine.org/Profile_folder_-_Firefox). In my case, this is `/Users/zar/Library/Application Support/Firefox/Profiles/k3xrgtby.dev/extensions/seleniumbuilder@saucelabs.com`.
 
 Once you've restarted Firefox you should be prompted about whether you want to install Builder.
 
